@@ -1,6 +1,6 @@
 # OurHub implementation plan
 
-Release 1 includes 10 milestones and 48 tasks. Finance and offline editing are outside this release.
+Release 1 includes 10 milestones and 49 tasks. Finance and offline editing are outside this release.
 
 Use the [product specification](spec.md) for requirements and [acceptance tests](spec.md#acceptance-tests). Use the [architecture](architecture.md) for technical boundaries and deployment details.
 
@@ -10,7 +10,7 @@ Work in milestone order. Aim for one focused session and one pull request per ta
 
 | Milestone | Deliverable | Requirements | Depends on | Tasks |
 |---|---|---|---|---|
-| [M01](#m01-shopping-calculation) | Shopping calculation | G1 | None | T01–T04 |
+| [M01](#m01-shopping-calculation) | Shopping calculation | G1 | None | T01–T04 (including T02a) |
 | [M02](#m02-local-web-application) | Local web application | G1 | M01 | T05–T08 |
 | [M03](#m03-accounts-and-household) | Accounts and household | H1 | M02 | T09–T15 |
 | [M04](#m04-first-cloud-deployment) | First cloud deployment | H1 | M03 | T16–T20 |
@@ -27,19 +27,25 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
 
 - [x] **T01** Initialize the Go module and scale an ingredient. A four-portion recipe with 300 g of rice gives 150 g for two portions and 450 g for six.
 - [ ] **T02** Configure GitHub Actions. Pull requests check formatting and run `go vet ./...` and `go test ./...`.
+- [ ] **T02a** Add local pre-commit checks and extend the T02 workflow.
+  1. Set whitespace and indentation rules in `.editorconfig`. Document how to install the tools and enable Lefthook in a fresh clone.
+  2. Run fast checks in parallel on staged files. Use `gofmt` for Go, `yamllint` for YAML and `actionlint` for GitHub Actions workflows. Leave unstaged edits untouched.
+  3. Run the same checks across all relevant files on pull requests, even when local hooks were skipped. Keep Go vet and tests in CI.
+  4. Verify that unformatted Go, trailing whitespace in YAML and a misplaced workflow key each fail locally and in CI. Correct the examples and verify both pass.
 - [ ] **T03** Validate portions and quantities. Tests cover invalid inputs and the agreed precision and rounding rules.
 - [ ] **T04** Combine quantities by product and unit. Matching entries add up. Different products or units stay separate.
 
 **Acceptance** — Table-driven tests produce 250 g from 150 g and 100 g of rice without HTTP or storage. A failing test fails CI.
 
-**Learn** — Go modules, named types, functions, errors, maps, table-driven tests and CI.
+**Learn** — Go modules, named types, functions, errors, maps, table-driven tests, Git hooks and CI.
 
 ## M02 Local web application
 
 - [ ] **T05** Add a Go server and calculation endpoint. A valid JSON request returns the calculated quantity.
 - [ ] **T06** Validate HTTP requests. Malformed JSON and invalid business inputs return appropriate errors in handler tests.
 - [ ] **T07** Build a temporary React and TypeScript form with Vite. Users can enter quantities and portions and see the server result.
-- [ ] **T08** Serve the built client and API from one Go origin. CI checks TypeScript, builds the client and runs a Playwright calculation test.
+  - Add ESLint and a formatter under `web/`. Align formatting with `.editorconfig` and extend T02a's Lefthook configuration to check staged frontend files. Verify a lint error and a formatting error each block a commit. Document setup and local commands.
+- [ ] **T08** Serve the built client and API from one Go origin. CI runs the T07 lint and formatting checks across the frontend, checks TypeScript, builds the client and runs a Playwright calculation test.
 
 **Acceptance** — Run Go and Vite natively without Docker. Verify the Vite API proxy, the 150 g and 450 g examples and a clear error for invalid input. Check phone and desktop layouts.
 
@@ -150,6 +156,7 @@ The options below are proposals. Record each decision before the indicated task.
 | Before | Decision | Proposed starting point |
 |---|---|---|
 | T03 | Rounding | Define the result for 100 g divided into three portions. Prefer rounding after aggregation where practical. |
+| T07 | Frontend formatter | Evaluate Prettier and Oxfmt for TypeScript, TSX, CSS and JSON. Use the same configuration in the editor, hooks and CI. |
 | T09 | PostgreSQL driver and migrations | Use pgx, explicit SQL and a small migration tool. |
 | T10 | Identifiers and household time zone | Use database-generated integer IDs and an IANA time zone name. |
 | T11 | Initial account setup and local sign-in | Link verified identities to memberships manually. Use real Google sign-in for manual tests. |
