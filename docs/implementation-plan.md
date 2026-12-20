@@ -26,7 +26,7 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
 ## M01 Shopping calculation
 
 - [x] **T01** Initialize the Go module and scale an ingredient. A four-portion recipe with 300 g of rice gives 150 g for two portions and 450 g for six.
-- [ ] **T02** Configure GitHub Actions. Pull requests check formatting and run `go vet ./...` and `go test ./...`.
+- [x] **T02** Configure GitHub Actions. Pull requests check formatting and run `go vet ./...` and `go test ./...`.
 - [ ] **T02a** Add local pre-commit checks and extend the T02 workflow.
   1. Set whitespace and indentation rules in `.editorconfig`. Document how to install the tools and enable Lefthook in a fresh clone.
   2. Run fast checks in parallel on staged files. Use `gofmt` for Go, `yamllint` for YAML and `actionlint` for GitHub Actions workflows. Leave unstaged edits untouched.
