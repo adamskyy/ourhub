@@ -19,7 +19,7 @@ func TestScaleQuantity(t *testing.T) {
 		},
 		{
 			name:            "scale up",
-			quantity:        300_0000,
+			quantity:        300_000,
 			recipePortions:  400,
 			plannedPortions: 600,
 			want:            450_000,
