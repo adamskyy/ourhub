@@ -25,7 +25,7 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
 
 ## M01 Shopping calculation
 
-- [ ] **T01** Initialize the Go module and scale an ingredient. A four-portion recipe with 300 g of rice gives 150 g for two portions and 450 g for six.
+- [x] **T01** Initialize the Go module and scale an ingredient. A four-portion recipe with 300 g of rice gives 150 g for two portions and 450 g for six.
 - [ ] **T02** Configure GitHub Actions. Pull requests check formatting and run `go vet ./...` and `go test ./...`.
 - [ ] **T03** Validate portions and quantities. Tests cover invalid inputs and the agreed precision and rounding rules.
 - [ ] **T04** Combine quantities by product and unit. Matching entries add up. Different products or units stay separate.
