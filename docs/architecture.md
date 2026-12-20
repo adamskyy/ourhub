@@ -76,7 +76,27 @@ Keep the rules and use cases inside each module. Expose a use case as a Go metho
 
 ## Local development and testing
 
-Run Go, the Vite development server, and a local PostgreSQL container. Match the production PostgreSQL major version. Apply the same migrations everywhere. Proxy `/api/` through Vite. Use two browser profiles for two members.
+### Local development modes
+
+Start with native Go and Vite in M02. Introduce Docker Compose when PostgreSQL is needed in M03. Keep one `compose.yaml` with a shared PostgreSQL service and two optional profiles. The commands below are planned entry points.
+
+| Mode | Compose command | How to run the application |
+|---|---|---|
+| Hybrid (M03) | `docker compose up -d db` | Run Go and Vite on the host. Go connects to the published database port on localhost. |
+| Fully containerized (M03) | `docker compose --profile dev up --build` | Start PostgreSQL, Go and Vite together. Bind-mount the source. Go rebuilds and restarts on edits. Vite applies hot updates in the browser. |
+| Production simulation (M04) | `docker compose --profile sim up --build` | Run the production image against local PostgreSQL. Go serves the compiled React client and API on one origin. Keep Vite and source mounts out of this mode. |
+
+Use the same database volume and production PostgreSQL major version in all modes. Containerized Go connects to `db`. Reuse the same migrations everywhere. In the fully containerized mode, wait for database readiness and apply pending migrations before Go starts.
+
+In both development modes, Vite proxies `/api/` to Go. Configure the target for the host or the Compose service. Keep container dependencies separate from host dependencies so source mounts do not hide installed packages.
+
+### Production image
+
+Use one multi-stage Dockerfile for local simulation and Cloud Run. Build the React assets and Go binary in separate stages. Include the binary and compiled assets in the runtime image. Keep build tools and reload tools in build or development stages. Reuse the build stages for development where practical. Select the database through runtime configuration.
+
+### Verification
+
+Use two browser profiles for two members.
 
 | Check | Scope |
 |---|---|
