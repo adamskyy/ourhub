@@ -36,9 +36,11 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
   1. Check GitHub Actions, Go modules in `backend/` and remote hook revisions in `.pre-commit-config.yaml` weekly for version updates. Enable Dependabot alerts and security updates.
   2. Verify that Dependabot scans all three ecosystems and that a Dependabot pull request triggers CI. Review the proposed changes and CI results manually. Keep automatic merging disabled.
   3. Document how to review updates and which tools still need manual updates.
+  4. Set `cache-dependency-path` to `backend/go.mod` in both Go setup steps. Verify that neither CI job reports a missing dependency file.
 - [ ] **T02c** Add repository and documentation checks after T02a.
   1. Use prek to detect oversized additions, case-conflicting paths and executable scripts without a shebang. Document the size limit and any exceptions.
   2. Add codespell and markdownlint. Verify each check rejects a representative mistake locally and in CI and passes after correction.
+  3. Measure the CI lint step before and after adding the hooks. Cache prek environments only if the time saved justifies maintaining the cache.
 - [ ] **T02d** Add Go static analysis and security checks after T02a.
   1. Pin a Go-compatible version of `golangci-lint`. Start with its default linters. Run it from `backend/` in PR CI and document the same on-demand local command. Verify an unchecked error fails lint and its correction passes. Review overlap with `go vet` before changing existing checks.
   2. Run Gitleaks on staged changes and in PR CI with redacted output. Verify detection with a synthetic test secret and confirm the corrected change passes.
