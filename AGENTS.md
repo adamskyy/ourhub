@@ -32,3 +32,33 @@
 - Add tests for new behavior.
 - Run relevant checks before completing a task.
 - Report remaining risks and unverified assumptions.
+
+## Implementation plan maintenance
+
+Use docs/implementation-plan.md to track development progress.
+
+Before starting a task:
+
+- Read the relevant milestone and task.
+- Check its dependencies and completion criteria.
+- Identify unresolved decisions that affect the task.
+- Confirm the implementation scope.
+
+After completing a task:
+
+- Verify that all completion criteria are met.
+- Run the relevant tests and checks.
+- Mark the task as completed in the implementation plan.
+- Remove resolved decisions after recording their outcomes
+  in the appropriate source of truth.
+- Update related documentation when necessary.
+- Include documentation changes in the same pull request
+  as the implementation.
+
+Do not mark partially completed tasks as complete.
+Do not modify unrelated tasks.
+Do not renumber existing tasks.
+Propose significant scope changes before updating the plan.
+
+When all tasks in a milestone are complete, verify its
+acceptance criteria before proceeding to the next milestone.
