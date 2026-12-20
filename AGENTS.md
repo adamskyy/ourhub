@@ -24,6 +24,24 @@
 - Keep changes small and independently testable.
 - Keep explanations concise and technically precise.
 
+## Codex attribution
+
+- Commit, push, open a pull request or merge only when the user
+  explicitly requests the corresponding action.
+- Leave authorship with the user when Codex only coaches, reviews
+  or publishes work the user wrote.
+- When Codex writes any part of a change, including documentation
+  or configuration, include this trailer once in each affected
+  commit message, including messages suggested to the user:
+
+  `Co-authored-by: Codex <noreply@openai.com>`
+
+- When Codex implements and publishes the entire change, also
+  include “Implemented with assistance from OpenAI Codex.” in
+  the pull request description.
+- When squash-merging, preserve all applicable co-author trailers
+  in the final commit message without duplicates.
+
 ## Development workflow
 
 - Read the relevant requirements in docs/spec.md.
