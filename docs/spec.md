@@ -19,6 +19,12 @@ Two household members plan the next week together on Friday or Saturday. During 
 | C2 | Overdue chores | Show an open chore as overdue from midnight after its due date. Use the household’s time zone. Keep overdue chores visible in the next week. |
 | L1 | Activity log | Show the most recent event first. Record meal plan changes, purchases, purchase reversals, and chore changes. Show who did what, which item changed, and when. Keep the original event after a reversal. |
 
+## Portions and ingredient quantities
+
+Recipe and planned meal portions must be positive and may have up to two decimal places. For example, two members can plan 1.75 portions if one wants a full portion and the other wants 0.75.
+
+Ingredient quantities must be positive and may have up to three decimal places in the chosen unit, such as 0.125 kg of butter.
+
 ## Acceptance tests
 
 | Test | Expected result |

@@ -44,19 +44,32 @@ flowchart LR
 Keep the rules and use cases inside each module. Expose a use case as a Go method. An incoming adapter, such as an HTTP handler, translates a request and calls that method. When a use case needs storage or an external service, define a small interface (a port) in the package that consumes it. An outgoing adapter implements the interface.
 
 - Dependencies point toward the core. Keep HTTP types, SQL transactions, and Google SDK types in adapters.
-- Use direct Go calls between modules. Each module controls writes to its own data. Wire concrete dependencies in `cmd/ourhub`. Add ports as use cases need them.
+- Use direct Go calls between modules. Each module controls writes to its own data. Wire concrete dependencies in `backend/cmd/ourhub`. Add ports as use cases need them.
 - Make transaction guarantees part of the port contract. For example, the shopping adapter checks the item version, saves the purchase, advances the list version, and calls the activity append operation within **one PostgreSQL transaction**. Return success only after commit.
 
 ## Repository structure
 
+[ADR-0001](adr/0001-backend-module-layout.md) explains why the Go module lives in `backend/`.
+
 | Path | Contents |
 |---|---|
-| `go.mod`, `cmd/ourhub/` | One Go module. Server startup and dependency wiring. |
-| `internal/{identity,household,meals,shopping,chores,activity}/` | Feature packages and their tests. Add HTTP and storage adapter subpackages as needed. |
+| `backend/go.mod` | Single Go module `github.com/adamskyy/ourhub/backend` with Go 1.27.0 as the minimum version. |
+| `backend/cmd/ourhub/` | Server startup and dependency wiring. |
+| `backend/internal/{identity,household,meals,shopping,chores,activity}/` | Feature packages and their tests. Add HTTP and storage adapter subpackages as needed. |
 | `db/migrations/` | Ordered SQL migrations shared by local development, CI, and production. |
 | `web/` | React source, feature screens, shared components, and browser tests. |
 | `infra/`, `.github/workflows/` | Terraform configuration and GitHub Actions workflows. |
-| `docs/` | Product requirements and architecture decisions. |
+| `docs/` | Product requirements, architecture guide and implementation plan. |
+| `docs/adr/` | Architecture decision records (ADRs) and their rationale. |
+
+## Portions and ingredient quantities
+
+The backend uses two distinct Go types backed by `int64` to represent the [specified decimal precision](spec.md#portions-and-ingredient-quantities). [ADR-0002](adr/0002-fixed-point-quantities.md) explains the choice of fixed-point arithmetic and its limits.
+
+| Go type | One integer step | Example |
+|---|---|---|
+| `Portions` | One hundredth of a portion | 1.75 portions = `175` |
+| `Quantity` | One thousandth of the ingredient's unit | 131.25 g = `131250` |
 
 ## Authentication and household authorization
 
@@ -77,6 +90,8 @@ Keep the rules and use cases inside each module. Expose a use case as a Go metho
 ## Local development and testing
 
 ### Local development modes
+
+Run Go commands such as `go test ./...` from the `backend/` directory.
 
 Start with native Go and Vite in M02. Introduce Docker Compose when PostgreSQL is needed in M03. Keep one `compose.yaml` with a shared PostgreSQL service and two optional profiles. The commands below are planned entry points.
 

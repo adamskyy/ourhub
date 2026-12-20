@@ -32,3 +32,46 @@
 - Add tests for new behavior.
 - Run relevant checks before completing a task.
 - Report remaining risks and unverified assumptions.
+
+## Architecture decision records
+
+- Read relevant ADRs in `docs/adr/` before proposing design changes.
+- Record significant technical choices with lasting trade-offs in
+  `docs/adr/NNNN-short-title.md`. Use the next available number.
+  Skip routine implementation details.
+- Include status, context, decision, alternatives considered and
+  consequences. Link the record from the relevant section of
+  `docs/architecture.md` and keep that guide current.
+- When replacing an accepted decision, write a new ADR and link
+  the two records. Mark the old one as superseded and preserve
+  its original reasoning.
+
+## Implementation plan maintenance
+
+Use docs/implementation-plan.md to track development progress.
+
+Before starting a task:
+
+- Read the relevant milestone and task.
+- Check its dependencies and completion criteria.
+- Identify unresolved decisions that affect the task.
+- Confirm the implementation scope.
+
+After completing a task:
+
+- Verify that all completion criteria are met.
+- Run the relevant tests and checks.
+- Mark the task as completed in the implementation plan.
+- Remove resolved decisions after recording their outcomes
+  in the appropriate source of truth.
+- Update related documentation when necessary.
+- Include documentation changes in the same pull request
+  as the implementation.
+
+Do not mark partially completed tasks as complete.
+Do not modify unrelated tasks.
+Do not renumber existing tasks.
+Propose significant scope changes before updating the plan.
+
+When all tasks in a milestone are complete, verify its
+acceptance criteria before proceeding to the next milestone.

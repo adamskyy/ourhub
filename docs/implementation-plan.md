@@ -25,7 +25,7 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
 
 ## M01 Shopping calculation
 
-- [ ] **T01** Initialize the Go module and scale an ingredient. A four-portion recipe with 300 g of rice gives 150 g for two portions and 450 g for six.
+- [x] **T01** Initialize the Go module and scale an ingredient. A four-portion recipe with 300 g of rice gives 150 g for two portions and 450 g for six.
 - [ ] **T02** Configure GitHub Actions. Pull requests check formatting and run `go vet ./...` and `go test ./...`.
 - [ ] **T03** Validate portions and quantities. Tests cover invalid inputs and the agreed precision and rounding rules.
 - [ ] **T04** Combine quantities by product and unit. Matching entries add up. Different products or units stay separate.
@@ -149,8 +149,6 @@ The options below are proposals. Record each decision before the indicated task.
 
 | Before | Decision | Proposed starting point |
 |---|---|---|
-| T01 | Go module path and minimum Go version | Use the repository path. Verify a supported stable version against official Go documentation. |
-| T01 | Portions and quantity representation | Use positive whole portions and fixed-point quantities. Agree on the precision. |
 | T03 | Rounding | Define the result for 100 g divided into three portions. Prefer rounding after aggregation where practical. |
 | T09 | PostgreSQL driver and migrations | Use pgx, explicit SQL and a small migration tool. |
 | T10 | Identifiers and household time zone | Use database-generated integer IDs and an IANA time zone name. |
