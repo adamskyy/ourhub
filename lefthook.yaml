@@ -8,3 +8,7 @@ pre-commit:
     - name: actionlint
       run: actionlint {staged_files}
       glob: ".github/workflows/*.{yaml,yml}"
+
+    - name: gofmt
+      run: gofmt -d {staged_files}
+      glob: "backend/**/*.go"
