@@ -1,6 +1,6 @@
 # OurHub implementation plan
 
-Release 1 includes 10 milestones and 50 tasks. Finance and offline editing are outside this release.
+Release 1 includes 10 milestones and 53 tasks. Finance and offline editing are outside this release.
 
 Use the [product specification](spec.md) for requirements and [acceptance tests](spec.md#acceptance-tests). Use the [architecture](architecture.md) for technical boundaries and deployment details.
 
@@ -10,7 +10,7 @@ Work in milestone order. Aim for one focused session and one pull request per ta
 
 | Milestone | Deliverable | Requirements | Depends on | Tasks |
 |---|---|---|---|---|
-| [M01](#m01-shopping-calculation) | Shopping calculation | G1 | None | T01–T04 (including T02a and T02b) |
+| [M01](#m01-shopping-calculation) | Shopping calculation | G1 | None | T01–T04 (including T02a–T02e) |
 | [M02](#m02-local-web-application) | Local web application | G1 | M01 | T05–T08 |
 | [M03](#m03-accounts-and-household) | Accounts and household | H1 | M02 | T09–T15 |
 | [M04](#m04-first-cloud-deployment) | First cloud deployment | H1 | M03 | T16–T20 |
@@ -28,14 +28,24 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
 - [x] **T01** Initialize the Go module and scale an ingredient. A four-portion recipe with 300 g of rice gives 150 g for two portions and 450 g for six.
 - [x] **T02** Configure GitHub Actions. Pull requests check formatting and run `go vet ./...` and `go test ./...`.
 - [ ] **T02a** Add local pre-commit checks and extend the T02 workflow.
-  1. Set whitespace and indentation rules in `.editorconfig`. Document how to install the tools and enable Lefthook in a fresh clone.
+  1. Set whitespace and indentation rules in `.editorconfig`. Document how to install the tools and enable prek in a fresh clone.
   2. Run fast checks in parallel on staged files. Use `gofmt` for Go, `yamllint` for YAML and `actionlint` for GitHub Actions workflows. Leave unstaged edits untouched.
   3. Run the same checks across all relevant files on pull requests, even when local hooks were skipped. Keep Go vet and tests in CI.
   4. Verify that unformatted Go, trailing whitespace in YAML and a misplaced workflow key each fail locally and in CI. Correct the examples and verify both pass.
 - [ ] **T02b** Configure Dependabot after T02a.
-  1. Check GitHub Actions and Go modules in `backend/` weekly for version updates. Enable Dependabot alerts and security updates.
-  2. Verify that Dependabot scans both ecosystems and that a Dependabot pull request triggers CI. Review the proposed changes and CI results manually. Keep automatic merging disabled.
+  1. Check GitHub Actions, Go modules in `backend/` and remote hook revisions in `.pre-commit-config.yaml` weekly for version updates. Enable Dependabot alerts and security updates.
+  2. Verify that Dependabot scans all three ecosystems and that a Dependabot pull request triggers CI. Review the proposed changes and CI results manually. Keep automatic merging disabled.
   3. Document how to review updates and which tools still need manual updates.
+- [ ] **T02c** Add repository and documentation checks after T02a.
+  1. Use prek to detect oversized additions, case-conflicting paths and executable scripts without a shebang. Document the size limit and any exceptions.
+  2. Add codespell and markdownlint. Verify each check rejects a representative mistake locally and in CI and passes after correction.
+- [ ] **T02d** Add Go static analysis and security checks after T02a.
+  1. Pin a Go-compatible version of `golangci-lint`. Start with its default linters. Run it from `backend/` in PR CI and document the same on-demand local command. Verify an unchecked error fails lint and its correction passes. Review overlap with `go vet` before changing existing checks.
+  2. Run Gitleaks on staged changes and in PR CI with redacted output. Verify detection with a synthetic test secret and confirm the corrected change passes.
+  3. Run `govulncheck ./...` from `backend/` on pull requests and on a schedule. Verify both triggers and document how to investigate findings.
+- [ ] **T02e** Enforce commit conventions and protect `main` after T02a–T02d.
+  1. Validate Conventional Commits with commitlint at the `commit-msg` stage and in PR CI. Test valid and invalid messages.
+  2. Require pull requests and passing checks on `main`. Verify that a failing check prevents merging and that a corrected pull request satisfies the rules.
 - [ ] **T03** Validate portions and quantities. Tests cover invalid inputs and the agreed precision and rounding rules.
 - [ ] **T04** Combine quantities by product and unit. Matching entries add up. Different products or units stay separate.
 
@@ -48,7 +58,7 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
 - [ ] **T05** Add a Go server and calculation endpoint. A valid JSON request returns the calculated quantity.
 - [ ] **T06** Validate HTTP requests. Malformed JSON and invalid business inputs return appropriate errors in handler tests.
 - [ ] **T07** Build a temporary React and TypeScript form with Vite. Users can enter quantities and portions and see the server result.
-  - Add ESLint and a formatter under `web/`. Align formatting with `.editorconfig` and extend T02a's Lefthook configuration to check staged frontend files. Verify a lint error and a formatting error each block a commit. Document setup and local commands.
+  - Add ESLint and a formatter under `web/`. Align formatting with `.editorconfig` and extend T02a's prek configuration to check staged frontend files. Verify a lint error and a formatting error each block a commit. Document setup and local commands.
 - [ ] **T08** Serve the built client and API from one Go origin. CI runs the T07 lint and formatting checks across the frontend, checks TypeScript, builds the client and runs a Playwright calculation test.
 
 **Acceptance** — Run Go and Vite natively without Docker. Verify the Vite API proxy, the 150 g and 450 g examples and a clear error for invalid input. Check phone and desktop layouts.

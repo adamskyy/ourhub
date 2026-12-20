@@ -6,6 +6,21 @@ on:
       - main
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+
+      - name: Check Go formatting, YAML and GitHub Actions
+        run: pipx run --spec prek==0.6.1 prek run --all-files
+
   tests:
     runs-on: ubuntu-latest
 
@@ -21,9 +36,6 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: backend/go.mod
-
-      - name: Check code formatting
-        run: gofmt -d .
 
       - name: Check static analysis
         run: go vet ./...

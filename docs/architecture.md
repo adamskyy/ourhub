@@ -51,6 +51,9 @@ Keep the rules and use cases inside each module. Expose a use case as a Go metho
 
 [ADR-0001](adr/0001-backend-module-layout.md) explains why the Go module lives in `backend/`.
 
+Local commits and pull requests share the hook definitions in `.pre-commit-config.yaml`.
+[ADR-0003](adr/0003-git-hook-management.md) explains how prek manages these checks.
+
 | Path | Contents |
 |---|---|
 | `backend/go.mod` | Single Go module `github.com/adamskyy/ourhub/backend` with Go 1.27.0 as the minimum version. |

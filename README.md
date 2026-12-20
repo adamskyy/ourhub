@@ -17,28 +17,27 @@ Keep business rules independent of the delivery and storage mechanisms. The same
 ## Local checks
 
 Install the Go version specified in [backend/go.mod](backend/go.mod) or later.
-On macOS with Homebrew, run these commands from the repository root in each fresh clone.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run
+`uv tool install prek==0.6.1` once. In each fresh clone, run these commands
+from the repository root.
 
 ```sh
-brew install lefthook yamllint actionlint
-lefthook install
-lefthook run pre-commit --all-files
+prek install
+prek run --all-files
 ```
 
-Git now runs the checks in parallel on staged files before each commit.
-Use `lefthook run pre-commit` to test the staged changes without committing.
+The first run downloads and caches yamllint and actionlint. Go provides gofmt.
+Git runs the checks in parallel on staged files before each commit.
+Use `prek run` to test the staged changes without committing.
 The hook checks Go formatting, YAML style and GitHub Actions workflows.
 Fix any reported issues and stage the corrections before retrying.
 If you use VS Code, install [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 to apply the repository's whitespace settings on save.
 
-To run the checks directly, start at the repository root.
+CI runs the same hooks on all tracked files. Run the remaining Go checks from the repository root.
 
 ```sh
-yamllint .
-actionlint
 cd backend
-gofmt -d .
 go vet ./...
 go test ./...
 ```
