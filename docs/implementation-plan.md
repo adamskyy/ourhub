@@ -149,8 +149,6 @@ The options below are proposals. Record each decision before the indicated task.
 
 | Before | Decision | Proposed starting point |
 |---|---|---|
-| T01 | Go module path and minimum Go version | Use the repository path. Verify a supported stable version against official Go documentation. |
-| T01 | Portions and quantity representation | Use positive whole portions and fixed-point quantities. Agree on the precision. |
 | T03 | Rounding | Define the result for 100 g divided into three portions. Prefer rounding after aggregation where practical. |
 | T09 | PostgreSQL driver and migrations | Use pgx, explicit SQL and a small migration tool. |
 | T10 | Identifiers and household time zone | Use database-generated integer IDs and an IANA time zone name. |

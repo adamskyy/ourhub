@@ -33,6 +33,19 @@
 - Run relevant checks before completing a task.
 - Report remaining risks and unverified assumptions.
 
+## Architecture decision records
+
+- Read relevant ADRs in `docs/adr/` before proposing design changes.
+- Record significant technical choices with lasting trade-offs in
+  `docs/adr/NNNN-short-title.md`. Use the next available number.
+  Skip routine implementation details.
+- Include status, context, decision, alternatives considered and
+  consequences. Link the record from the relevant section of
+  `docs/architecture.md` and keep that guide current.
+- When replacing an accepted decision, write a new ADR and link
+  the two records. Mark the old one as superseded and preserve
+  its original reasoning.
+
 ## Implementation plan maintenance
 
 Use docs/implementation-plan.md to track development progress.
