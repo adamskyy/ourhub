@@ -1,0 +1,22 @@
+minimum_prek_version: "0.6.1"
+repos:
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        priority: 0
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+        priority: 0
+
+  - repo: local
+    hooks:
+      - id: gofmt
+        name: Check Go formatting
+        language: system
+        entry: gofmt -d
+        files: ^backend/.*\.go$
+        priority: 0
