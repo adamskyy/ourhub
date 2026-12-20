@@ -8,7 +8,7 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    
+
     defaults:
       run:
         working-directory: ./backend
@@ -16,17 +16,17 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      
+
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
           go-version-file: backend/go.mod
-      
+
       - name: Check code formatting
         run: gofmt -d .
 
       - name: Check static analysis
         run: go vet ./...
-      
+
       - name: Run tests
         run: go test ./...
