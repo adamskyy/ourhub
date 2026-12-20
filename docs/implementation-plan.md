@@ -1,6 +1,6 @@
 # OurHub implementation plan
 
-Release 1 includes 10 milestones and 49 tasks. Finance and offline editing are outside this release.
+Release 1 includes 10 milestones and 50 tasks. Finance and offline editing are outside this release.
 
 Use the [product specification](spec.md) for requirements and [acceptance tests](spec.md#acceptance-tests). Use the [architecture](architecture.md) for technical boundaries and deployment details.
 
@@ -10,7 +10,7 @@ Work in milestone order. Aim for one focused session and one pull request per ta
 
 | Milestone | Deliverable | Requirements | Depends on | Tasks |
 |---|---|---|---|---|
-| [M01](#m01-shopping-calculation) | Shopping calculation | G1 | None | T01–T04 (including T02a) |
+| [M01](#m01-shopping-calculation) | Shopping calculation | G1 | None | T01–T04 (including T02a and T02b) |
 | [M02](#m02-local-web-application) | Local web application | G1 | M01 | T05–T08 |
 | [M03](#m03-accounts-and-household) | Accounts and household | H1 | M02 | T09–T15 |
 | [M04](#m04-first-cloud-deployment) | First cloud deployment | H1 | M03 | T16–T20 |
@@ -32,6 +32,10 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
   2. Run fast checks in parallel on staged files. Use `gofmt` for Go, `yamllint` for YAML and `actionlint` for GitHub Actions workflows. Leave unstaged edits untouched.
   3. Run the same checks across all relevant files on pull requests, even when local hooks were skipped. Keep Go vet and tests in CI.
   4. Verify that unformatted Go, trailing whitespace in YAML and a misplaced workflow key each fail locally and in CI. Correct the examples and verify both pass.
+- [ ] **T02b** Configure Dependabot after T02a.
+  1. Check GitHub Actions and Go modules in `backend/` weekly for version updates. Enable Dependabot alerts and security updates.
+  2. Verify that Dependabot scans both ecosystems and that a Dependabot pull request triggers CI. Review the proposed changes and CI results manually. Keep automatic merging disabled.
+  3. Document how to review updates and which tools still need manual updates.
 - [ ] **T03** Validate portions and quantities. Tests cover invalid inputs and the agreed precision and rounding rules.
 - [ ] **T04** Combine quantities by product and unit. Matching entries add up. Different products or units stay separate.
 
