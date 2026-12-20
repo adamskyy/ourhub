@@ -1,3 +1,0 @@
-name: Invalid
-on: workflow_dispatch
-runs-on: ubuntu-latest
