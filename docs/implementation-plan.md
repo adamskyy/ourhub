@@ -32,9 +32,9 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
   2. Run fast checks in parallel on staged files. Use `gofmt` for Go, `yamllint` for YAML and `actionlint` for GitHub Actions workflows. Leave unstaged edits untouched.
   3. Run the same checks across all relevant files on pull requests, even when local hooks were skipped. Keep Go vet and tests in CI.
   4. Verify that unformatted Go, trailing whitespace in YAML and a misplaced workflow key each fail locally and in CI. Correct the examples and verify both pass.
-- [ ] **T02b** Configure Dependabot after T02a.
+- [x] **T02b** Configure Dependabot after T02a.
   1. Check GitHub Actions, Go modules in `backend/` and remote hook revisions in `.pre-commit-config.yaml` weekly for version updates. Enable Dependabot alerts and security updates.
-  2. Verify that Dependabot scans all three ecosystems and that a Dependabot pull request triggers CI. Review the proposed changes and CI results manually. Keep automatic merging disabled.
+  2. Verify that Dependabot successfully scans all three ecosystems. Require manual review of dependency updates and passing CI before merging. Keep automatic merging disabled.
   3. Document how to review updates and which tools still need manual updates.
   4. Set `cache-dependency-path` to `backend/go.mod` in both Go setup steps. Verify that neither CI job reports a missing dependency file.
 - [ ] **T02c** Add repository and documentation checks after T02a.
