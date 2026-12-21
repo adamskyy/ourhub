@@ -42,6 +42,16 @@ go vet ./...
 go test ./...
 ```
 
+## Dependency updates
+
+Dependabot checks GitHub Actions, Go modules and remote hooks weekly.
+Security alerts and security updates are enabled. Review release notes,
+the diff and CI results before merging each update manually.
+
+Update Go (including gofmt) and prek manually. Keep the prek versions
+in this guide and CI in sync, and check that the hook configuration
+still declares a compatible minimum version.
+
 ## First increment
 
 G1 starts with scaling an ingredient for a planned meal. A recipe for four uses 300 g of rice. Two portions require 150 g. Six require 450 g.
