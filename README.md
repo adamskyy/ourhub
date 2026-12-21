@@ -38,11 +38,16 @@ corrections and retry. All other hooks report issues for you to fix.
 If you use VS Code, install [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 to apply the repository's whitespace settings on save.
 
-Run the remaining Go checks from the repository root.
+### Go lint and tests
+
+Install the [golangci-lint release](https://github.com/golangci/golangci-lint/releases)
+pinned by `version` under **Run Go static analysis** in [CI](.github/workflows/ci.yaml).
+Add the binary to your `PATH`, then run these checks from the repository root.
 
 ```sh
 cd backend
-go vet ./...
+golangci-lint version
+golangci-lint run ./...
 go test ./...
 ```
 
@@ -55,6 +60,9 @@ and diff, then merge manually only after CI passes. Keep auto-merge off.
 Update Go (including gofmt) and prek manually. Keep the prek versions
 in this guide and CI in sync, and check that the hook configuration
 still declares a compatible minimum version.
+
+Dependabot updates the Action. Update the linter pin manually, install the
+matching release locally and rerun the [Go checks](#go-lint-and-tests).
 
 ## First increment
 
