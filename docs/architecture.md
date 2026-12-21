@@ -53,6 +53,7 @@ Keep the rules and use cases inside each module. Expose a use case as a Go metho
 
 Local commits and pull requests share the hook definitions in `.pre-commit-config.yaml`.
 [ADR-0003](adr/0003-git-hook-management.md) explains how prek manages these checks.
+CI runs [golangci-lint with `govet`](adr/0004-go-static-analysis.md) and Go tests in separate jobs.
 
 | Path | Contents |
 | --- | --- |

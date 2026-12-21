@@ -38,13 +38,48 @@ corrections and retry. All other hooks report issues for you to fix.
 If you use VS Code, install [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 to apply the repository's whitespace settings on save.
 
-Run the remaining Go checks from the repository root.
+### Go lint and tests
+
+Install the [golangci-lint release](https://github.com/golangci/golangci-lint/releases)
+pinned by `version` under **Run Go static analysis** in [CI](.github/workflows/ci.yaml).
+Add the binary to your `PATH`, then run these checks from the repository root.
 
 ```sh
 cd backend
-go vet ./...
+golangci-lint version
+golangci-lint run ./...
 go test ./...
 ```
+
+### Investigate Go vulnerabilities
+
+From `backend/`, run the same scan as [CI](.github/workflows/govulncheck.yaml).
+
+```sh
+go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+```
+
+For each finding, identify the affected package and follow the call stack
+from OurHub code to the vulnerable function. For the full stack, add
+`-show traces` before `./...`. Upgrade the dependency to a listed fixed
+version, or update the Go toolchain for a standard library finding.
+Rerun the scan and `go test ./...` to verify the fix.
+
+### Go test coverage
+
+Download and extract the `go-coverage` artifact from a pull request's CI run,
+or generate the same report locally from `backend/`.
+
+```sh
+go test -coverprofile=coverage.txt ./...
+go tool cover -func=coverage.txt
+go tool cover -html=coverage.txt -o coverage.html
+```
+
+Open `coverage.html` in a browser and select a file. Green marks statements
+the tests ran. Red marks statements they missed. Start with red error paths
+and boundary cases. Even 100% coverage can miss incorrect results if tests
+never check them. CI reports coverage without enforcing a minimum.
 
 ## Dependency updates
 
@@ -55,6 +90,9 @@ and diff, then merge manually only after CI passes. Keep auto-merge off.
 Update Go (including gofmt) and prek manually. Keep the prek versions
 in this guide and CI in sync, and check that the hook configuration
 still declares a compatible minimum version.
+
+Dependabot updates the Action. Update the linter pin manually, install the
+matching release locally and rerun the [Go checks](#go-lint-and-tests).
 
 ## First increment
 
