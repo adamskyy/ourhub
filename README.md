@@ -45,8 +45,8 @@ go test ./...
 ## Dependency updates
 
 Dependabot checks GitHub Actions, Go modules and remote hooks weekly.
-Security alerts and security updates are enabled. Review release notes,
-the diff and CI results before merging each update manually.
+Security alerts and security updates are enabled. Review the release notes
+and diff, then merge manually only after CI passes. Keep auto-merge off.
 
 Update Go (including gofmt) and prek manually. Keep the prek versions
 in this guide and CI in sync, and check that the hook configuration
