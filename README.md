@@ -26,15 +26,19 @@ prek install
 prek run --all-files
 ```
 
-The first run downloads and caches yamllint and actionlint. Go provides gofmt.
-Git runs the checks in parallel on staged files before each commit.
-Use `prek run` to test the staged changes without committing.
-The hook checks Go formatting, YAML style and GitHub Actions workflows.
-Fix any reported issues and stage the corrections before retrying.
+The first run downloads and caches hook tools. Git checks staged files before
+each commit. Run `prek run` to check staged files or `prek run -a` to check
+all tracked files, as CI does. The file size limit is 500 KiB with no
+project-specific exceptions.
+
+Only the trailing whitespace and end-of-file hooks edit files. They preserve
+Markdown hard breaks. If a hook changes a file, review the diff, stage the
+corrections and retry. All other hooks report issues for you to fix.
+
 If you use VS Code, install [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 to apply the repository's whitespace settings on save.
 
-CI runs the same hooks on all tracked files. Run the remaining Go checks from the repository root.
+Run the remaining Go checks from the repository root.
 
 ```sh
 cd backend
