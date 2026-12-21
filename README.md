@@ -51,6 +51,22 @@ golangci-lint run ./...
 go test ./...
 ```
 
+### Go test coverage
+
+Download and extract the `go-coverage` artifact from a pull request's CI run,
+or generate the same report locally from `backend/`.
+
+```sh
+go test -coverprofile=coverage.txt ./...
+go tool cover -func=coverage.txt
+go tool cover -html=coverage.txt -o coverage.html
+```
+
+Open `coverage.html` in a browser and select a file. Green marks statements
+the tests ran. Red marks statements they missed. Start with red error paths
+and boundary cases. Even 100% coverage can miss incorrect results if tests
+never check them. CI reports coverage without enforcing a minimum.
+
 ## Dependency updates
 
 Dependabot checks GitHub Actions, Go modules and remote hooks weekly.
