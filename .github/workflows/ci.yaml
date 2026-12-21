@@ -17,6 +17,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.mod
 
       - name: Check Go formatting, YAML and GitHub Actions
         run: pipx run --spec prek==0.6.1 prek run --all-files
@@ -36,6 +37,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.mod
 
       - name: Check static analysis
         run: go vet ./...
