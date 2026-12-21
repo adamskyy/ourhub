@@ -9,7 +9,7 @@ Two household members plan the next week together on Friday or Saturday. During 
 ## First release
 
 | ID | Area | Requirements |
-|---|---|---|
+| --- | --- | --- |
 | H1 | Household | Give each member a separate account. Let both members view and change the same household data. Restrict access to household members. |
 | M1 | Recipes | Let members add and edit recipes. Save the name, number of portions, ingredients, quantities, units, and short preparation instructions. Save calories, protein, carbohydrates, and fat per portion. |
 | M2 | Meal plan | Show one row for each day from Monday to Sunday. For each meal, show the recipe, number of portions, and assigned cook. Let either member change the plan. |
@@ -28,7 +28,7 @@ Ingredient quantities must be positive and may have up to three decimal places i
 ## Acceptance tests
 
 | Test | Expected result |
-|---|---|
+| --- | --- |
 | Plan two portions of a four-portion recipe that uses 300 g of rice. Add another meal that needs 100 g. | The shopping list shows 250 g of rice. |
 | Member A adds coffee, marks it as purchased, and generates the list again. Member B checks the list and undoes the purchase. | Member B sees one coffee entry marked as purchased. After the reversal, the check mark disappears. The log shows both actions and both members’ display names. |
 | Member A leaves a Saturday chore open. On Sunday, Member B moves it to Monday. | The chore shows as overdue before the change. It is due on Monday after the change. The next weekly occurrence stays on Saturday. |

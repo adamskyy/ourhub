@@ -9,7 +9,7 @@ This document defines technical boundaries. The [product specification](spec.md)
 ## Technology stack
 
 | Area | Decision and reason |
-|---|---|
+| --- | --- |
 | Client | React and TypeScript for one responsive web client. Tailwind CSS and shadcn/ui provide styles and components for phone and desktop layouts. Vite builds the client. |
 | Server | Go with `net/http` and `encoding/json`. The current API needs only standard HTTP routing and JSON. |
 | Storage | PostgreSQL on Neon. Foreign keys, unique constraints, transactions, and joins fit the household data and future finance module. Local development uses the same database engine. |
@@ -31,7 +31,7 @@ flowchart LR
 ## Module boundaries
 
 | Module | Responsibility |
-|---|---|
+| --- | --- |
 | Identity | Map a verified external identity to an OurHub user. Create, resolve, expire, and revoke browser sessions. |
 | Household | Own households, time zones, member profiles, and membership checks. |
 | Meals | Own recipes and weekly plans. Supply ingredient quantities for a planned week. Planned meals use the latest recipe. |
@@ -55,7 +55,7 @@ Local commits and pull requests share the hook definitions in `.pre-commit-confi
 [ADR-0003](adr/0003-git-hook-management.md) explains how prek manages these checks.
 
 | Path | Contents |
-|---|---|
+| --- | --- |
 | `backend/go.mod` | Single Go module `github.com/adamskyy/ourhub/backend` with Go 1.27.0 as the minimum version. |
 | `backend/cmd/ourhub/` | Server startup and dependency wiring. |
 | `backend/internal/{identity,household,meals,shopping,chores,activity}/` | Feature packages and their tests. Add HTTP and storage adapter subpackages as needed. |
@@ -70,7 +70,7 @@ Local commits and pull requests share the hook definitions in `.pre-commit-confi
 The backend uses two distinct Go types backed by `int64` to represent the [specified decimal precision](spec.md#portions-and-ingredient-quantities). [ADR-0002](adr/0002-fixed-point-quantities.md) explains the choice of fixed-point arithmetic and its limits.
 
 | Go type | One integer step | Example |
-|---|---|---|
+| --- | --- | --- |
 | `Portions` | One hundredth of a portion | 1.75 portions = `175` |
 | `Quantity` | One thousandth of the ingredient's unit | 131.25 g = `131250` |
 
@@ -99,7 +99,7 @@ Run Go commands such as `go test ./...` from the `backend/` directory.
 Start with native Go and Vite in M02. Introduce Docker Compose when PostgreSQL is needed in M03. Keep one `compose.yaml` with a shared PostgreSQL service and two optional profiles. The commands below are planned entry points.
 
 | Mode | Compose command | How to run the application |
-|---|---|---|
+| --- | --- | --- |
 | Hybrid (M03) | `docker compose up -d db` | Run Go and Vite on the host. Go connects to the published database port on localhost. |
 | Fully containerized (M03) | `docker compose --profile dev up --build` | Start PostgreSQL, Go and Vite together. Bind-mount the source. Go rebuilds and restarts on edits. Vite applies hot updates in the browser. |
 | Production simulation (M04) | `docker compose --profile sim up --build` | Run the production image against local PostgreSQL. Go serves the compiled React client and API on one origin. Keep Vite and source mounts out of this mode. |
@@ -117,7 +117,7 @@ Use one multi-stage Dockerfile for local simulation and Cloud Run. Build the Rea
 Use two browser profiles for two members.
 
 | Check | Scope |
-|---|---|
+| --- | --- |
 | Go unit tests | Exercise business rules directly. Supply dates and times as inputs when testing date boundaries. |
 | HTTP and PostgreSQL integration tests | Use `httptest`, a test identity verifier, and real session storage. Check membership isolation, expiry, logout on one device, stale edits, and transaction rollback. Wire the test verifier only in tests. |
 | Browser acceptance tests | Use Playwright with two browser contexts. Run the specification examples, check live updates, and exercise phone and desktop layouts. |
@@ -141,7 +141,7 @@ Single-zone operation is acceptable. Verify the selected Neon plan's retention a
 ## Trade-offs and future work
 
 | Current choice | Trade-off and reason to revisit |
-|---|---|
+| --- | --- |
 | One deployment | Simple releases and transactions. Modules scale together. Measure a bottleneck before splitting a service. |
 | Neon PostgreSQL | Preserves SQL integrity and local parity at low idle cost. Cloud SQL would keep storage on GCP at a fixed running cost. Firestore would require more application logic for relationships and financial reports. |
 | Google sign-in and database sessions | Adds session and CSRF responsibilities. Gives per-device revocation and locally testable Go behavior. Revisit managed authentication if more sign-in methods become necessary. |
