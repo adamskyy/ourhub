@@ -41,7 +41,7 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
   1. Use prek to detect oversized additions, case-conflicting paths and executable scripts without a shebang. Document the size limit and any exceptions.
   2. Add typos and markdownlint. Verify representative failures and corrections locally and confirm the corrected files pass PR CI.
   3. The CI lint step took [17 seconds before](https://github.com/adamskyy/ourhub/actions/runs/50705435723/job/156463759516) and [19 seconds after](https://github.com/adamskyy/ourhub/actions/runs/50715577037/job/156495836643) adding the hooks. Keep prek environments uncached in CI for now. A single two-second difference does not justify maintaining a cache.
-- [ ] **T02d** Add Go static analysis and security checks after T02a.
+- [x] **T02d** Add Go static analysis and security checks after T02a.
   1. Pin a Go-compatible version of `golangci-lint`. Start with its default linters. Run it from `backend/` in PR CI and document the same on-demand local command. Verify an unchecked error fails lint and its correction passes. Review overlap with `go vet` before changing existing checks.
   2. Run Gitleaks on staged changes through prek. Verify that a synthetic secret blocks the commit, the output redacts it and the corrected change passes. Keep `prek run --all-files` in PR CI. The Gitleaks hook only scans staged changes, so rely on GitHub push protection and secret scanning for remote coverage.
   3. Run `govulncheck ./...` from `backend/` on pull requests and on a schedule. Verify both triggers and document how to investigate findings.
