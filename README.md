@@ -51,6 +51,20 @@ golangci-lint run ./...
 go test ./...
 ```
 
+### Investigate Go vulnerabilities
+
+From `backend/`, run the same scan as [CI](.github/workflows/govulncheck.yaml).
+
+```sh
+go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+```
+
+For each finding, identify the affected package and follow the call stack
+from OurHub code to the vulnerable function. For the full stack, add
+`-show traces` before `./...`. Upgrade the dependency to a listed fixed
+version, or update the Go toolchain for a standard library finding.
+Rerun the scan and `go test ./...` to verify the fix.
+
 ### Go test coverage
 
 Download and extract the `go-coverage` artifact from a pull request's CI run,
