@@ -19,7 +19,7 @@ jobs:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.mod
 
-      - name: Check Go formatting, YAML and GitHub Actions
+      - name: Run repository checks
         run: pipx run --spec prek==0.6.1 prek run --all-files
 
   tests:
