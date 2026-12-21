@@ -1,5 +1,21 @@
 minimum_prek_version: "0.6.1"
 repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=500, --enforce-all]
+        priority: 0
+      - id: check-case-conflict
+        priority: 0
+      - id: check-executables-have-shebangs
+        priority: 0
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        priority: 1
+      - id: end-of-file-fixer
+        priority: 2
+
   - repo: https://github.com/adrienverge/yamllint
     rev: v1.38.0
     hooks:
@@ -19,4 +35,17 @@ repos:
         language: system
         entry: gofmt -d
         files: ^backend/.*\.go$
+        priority: 0
+
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos
+        args: [--force-exclude]
+        priority: 0
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
         priority: 0
