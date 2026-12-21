@@ -49,3 +49,9 @@ repos:
     hooks:
       - id: markdownlint-cli2
         priority: 0
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+        priority: 0
