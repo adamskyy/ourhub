@@ -45,5 +45,17 @@ jobs:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.mod
 
-      - name: Run tests
-        run: go test ./...
+      - name: Run tests with coverage
+        run: go test -coverprofile=coverage.txt ./...
+
+      - name: Report Go coverage
+        run: |
+          go tool cover -func=coverage.txt
+          go tool cover -html=coverage.txt -o coverage.html
+
+      - name: Upload HTML coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: go-coverage
+          path: backend/coverage.html
+          if-no-files-found: error
