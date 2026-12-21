@@ -45,6 +45,7 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
   1. Pin a Go-compatible version of `golangci-lint`. Start with its default linters. Run it from `backend/` in PR CI and document the same on-demand local command. Verify an unchecked error fails lint and its correction passes. Review overlap with `go vet` before changing existing checks.
   2. Run Gitleaks locally on staged changes through prek. Verify that a synthetic secret blocks the commit, the output redacts it and the corrected change passes. Keep GitHub push protection and secret scanning enabled. Skip Gitleaks in PR CI.
   3. Run `govulncheck ./...` from `backend/` on pull requests and on a schedule. Verify both triggers and document how to investigate findings.
+  4. Report Go statement coverage by function in PR CI and publish an HTML artifact without enforcing a minimum. Document local generation and interpretation. Verify that adding a test turns an uncovered statement green.
 - [ ] **T02e** Enforce commit conventions and protect `main` after T02a–T02d.
   1. Validate Conventional Commits with commitlint at the `commit-msg` stage and in PR CI. Test valid and invalid messages.
   2. Require pull requests and passing checks on `main`. Verify that a failing check prevents merging and that a corrected pull request satisfies the rules.
