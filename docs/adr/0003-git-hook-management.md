@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted
+Superseded in part by [ADR-0004](0004-go-static-analysis.md).
+Only the separate Go vet step changed. The decision to use prek still applies.
 
 ## Context
 
