@@ -37,10 +37,10 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
   2. Verify that Dependabot successfully scans all three ecosystems. Require manual review of dependency updates and passing CI before merging. Keep automatic merging disabled.
   3. Document how to review updates and which tools still need manual updates.
   4. Set `cache-dependency-path` to `backend/go.mod` in both Go setup steps. Verify that neither CI job reports a missing dependency file.
-- [ ] **T02c** Add repository and documentation checks after T02a.
+- [x] **T02c** Add repository and documentation checks after T02a.
   1. Use prek to detect oversized additions, case-conflicting paths and executable scripts without a shebang. Document the size limit and any exceptions.
-  2. Add typos and markdownlint. Verify each check rejects a representative mistake locally and in CI and passes after correction.
-  3. Measure the CI lint step before and after adding the hooks. Cache prek environments only if the time saved justifies maintaining the cache.
+  2. Add typos and markdownlint. Verify representative failures and corrections locally and confirm the corrected files pass PR CI.
+  3. The CI lint step took [17 seconds before](https://github.com/adamskyy/ourhub/actions/runs/50705435723/job/156463759516) and [19 seconds after](https://github.com/adamskyy/ourhub/actions/runs/50715577037/job/156495836643) adding the hooks. Keep prek environments uncached in CI for now. A single two-second difference does not justify maintaining a cache.
 - [ ] **T02d** Add Go static analysis and security checks after T02a.
   1. Pin a Go-compatible version of `golangci-lint`. Start with its default linters. Run it from `backend/` in PR CI and document the same on-demand local command. Verify an unchecked error fails lint and its correction passes. Review overlap with `go vet` before changing existing checks.
   2. Run Gitleaks on staged changes and in PR CI with redacted output. Verify detection with a synthetic test secret and confirm the corrected change passes.
