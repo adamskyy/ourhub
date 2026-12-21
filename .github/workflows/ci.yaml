@@ -22,6 +22,12 @@ jobs:
       - name: Run repository checks
         run: pipx run --spec prek==0.6.1 prek run --all-files
 
+      - name: Run Go static analysis
+        uses: golangci/golangci-lint-action@v9.3.0
+        with:
+          version: v2.16.0
+          working-directory: backend
+
   tests:
     runs-on: ubuntu-latest
 
@@ -38,9 +44,6 @@ jobs:
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.mod
-
-      - name: Check static analysis
-        run: go vet ./...
 
       - name: Run tests
         run: go test ./...
