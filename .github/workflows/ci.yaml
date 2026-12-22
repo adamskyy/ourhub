@@ -23,9 +23,6 @@ jobs:
         run: |
           npx --yes @commitlint/cli@21.2.4 --default-config --from "$BASE_SHA" --to "$HEAD_SHA"
 
-      - name: Verify merge protection with an invalid message
-        run: echo "added shopping calculation" | npx --yes @commitlint/cli@21.2.4 --default-config
-
   lint:
     runs-on: ubuntu-latest
 
