@@ -46,7 +46,7 @@ Resolve [open decisions](#unresolved-decisions) before the affected tasks. Add p
   2. Run Gitleaks on staged changes through prek. Verify that a synthetic secret blocks the commit, the output redacts it and the corrected change passes. Keep `prek run --all-files` in PR CI. The Gitleaks hook only scans staged changes, so rely on GitHub push protection and secret scanning for remote coverage.
   3. Run `govulncheck ./...` from `backend/` on pull requests and on a schedule. Verify both triggers and document how to investigate findings.
   4. Report Go statement coverage by function in PR CI and publish an HTML artifact without enforcing a minimum. Document local generation and interpretation. Verify that adding a test turns an uncovered statement green.
-- [ ] **T02e** Enforce commit conventions and protect `main` after T02a–T02d.
+- [x] **T02e** Enforce commit conventions and protect `main` after T02a–T02d.
   1. Validate Conventional Commits with commitlint at the `commit-msg` stage and in PR CI. Test valid and invalid messages.
   2. Require pull requests and passing checks on `main`. Verify that a failing check prevents merging and that a corrected pull request satisfies the rules.
 - [ ] **T03** Validate portions and quantities. Tests cover invalid inputs and the agreed precision and rounding rules.
