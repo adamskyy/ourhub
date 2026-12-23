@@ -38,6 +38,31 @@ corrections and retry. All other hooks report issues for you to fix.
 If you use VS Code, install [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 to apply the repository's whitespace settings on save.
 
+### Commit messages and pull requests
+
+Run `prek install` again in existing clones to register the `commit-msg`
+hook. Use [Conventional Commits](https://www.conventionalcommits.org/),
+for example `feat: scale rice for two portions`. To test the hook without
+creating a commit, run each example from the repository root.
+
+```sh
+message=$(mktemp)
+echo "added shopping calculation" > "$message"
+git hook run commit-msg -- "$message"  # Expect failure.
+echo "feat: add shopping calculation" > "$message"
+git hook run commit-msg -- "$message"  # Expect success.
+rm "$message"
+```
+
+CI checks the commits introduced by the pull request. If one fails,
+correct that commit's message. Adding another commit leaves the original
+message in the range. Keep the commitlint version in
+`.pre-commit-config.yaml` and `.github/workflows/ci.yaml` in sync manually.
+
+The [main branch rules](https://github.com/adamskyy/ourhub/rules/30050253)
+require an up-to-date pull request with passing `commitlint`, `lint`,
+`tests` and `vulncheck` checks.
+
 ### Go lint and tests
 
 Install the [golangci-lint release](https://github.com/golangci/golangci-lint/releases)

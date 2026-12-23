@@ -51,8 +51,10 @@ Keep the rules and use cases inside each module. Expose a use case as a Go metho
 
 [ADR-0001](adr/0001-backend-module-layout.md) explains why the Go module lives in `backend/`.
 
-Local commits and pull requests share the hook definitions in `.pre-commit-config.yaml`.
+Local commits and pull requests share the file checks in `.pre-commit-config.yaml`.
 [ADR-0003](adr/0003-git-hook-management.md) explains how prek manages these checks.
+The [commit message check](../README.md#commit-messages-and-pull-requests) runs
+commitlint on the proposed message locally and on the PR commit range in CI.
 CI runs [golangci-lint with `govet`](adr/0004-go-static-analysis.md) and Go tests in separate jobs.
 
 | Path | Contents |
